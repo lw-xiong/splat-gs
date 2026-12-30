@@ -1,0 +1,1 @@
+Namespace(sh_degree=3, source_path='/media/hdd/thes-data/data/llff/trex_9vppC', model_path='/home/lwx/.ciel/cache/scratch/thes2/runs/_v_trex_9v_s1', images='images', depths='', resolution=8, white_background=False, train_test_exp=False, data_device='cuda', eval=True)

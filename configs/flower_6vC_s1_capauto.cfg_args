@@ -1,0 +1,1 @@
+Namespace(sh_degree=3, source_path='/media/hdd/thes-data/data/llff/flower_6vppC', model_path='/home/lwx/.ciel/cache/scratch/thes2/runs/_c_flower_6v_capauto_s1', images='images', depths='depths', resolution=8, white_background=False, train_test_exp=False, data_device='cuda', eval=True)

@@ -1,0 +1,10 @@
+f9f8fcf fix(unpool): bound the kNN chunk budget; measure that unpooling cannot run on 4 GB
+7fd959c fix(C3): coverage gate must NARROW the gradient threshold, not replace it
+83f66e6 fix(C3): gate sigma must be < sqrt(2 ln n) or densification deadlocks
+51bff04 fix(C1): virtual camera must recompute full_proj from its shifted view matrix
+9bb7695 fix(C1): PseudoCam needs image_name for the exposure affine lookup
+aaef3ca raven-r: C1 binocular self-consistency, C2 free-space carving, C3 view-count gating
+c37d4df raven-r: fix auto budget denominator (per available image, not per train cam); tolerate MAX_GAUSSIANS=auto in model init
+0d49780 raven-r: MAX_GAUSSIANS=auto derives splat budget from init density
+c41d9ee densify: env splat budget MAX_GAUSSIANS caps densification
+54c035f fix submodule name in environment.yml

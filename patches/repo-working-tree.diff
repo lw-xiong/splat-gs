@@ -1,0 +1,88 @@
+diff --git a/render.py b/render.py
+index 244cb75..f319d41 100644
+--- a/render.py
++++ b/render.py
+@@ -12,6 +12,7 @@
+ import torch
+ from scene import Scene
+ import os
++import json
+ from tqdm import tqdm
+ from os import makedirs
+ from gaussian_renderer import render
+@@ -27,6 +28,43 @@ except:
+     SPARSE_ADAM_AVAILABLE = False
+ 
+ 
++def _attach_interpolated_exposures(model_path, views):
++    """Clean exposure arm: for eval cameras, lerp the exposure affine between
++    the two nearest TRAINING cameras in capture order (train-side info only)."""
++    meta_p = os.path.join(model_path, "exp_meta.json")
++    exp_p = os.path.join(model_path, "exposure.json")
++    if not (os.path.exists(meta_p) and os.path.exists(exp_p)):
++        return
++    train_names = json.loads(open(meta_p).read())["train_names"]
++    exposures = json.loads(open(exp_p).read())
++    missing = [n for n in train_names if n not in exposures]
++    if missing:
++        print("[exp-lerp] missing train exposures for {}...; skipping overrides".format(missing[:2]))
++        return
++    all_names = sorted(set(train_names) | {v.image_name for v in views})
++    train_set = set(train_names)
++    n_att = 0
++    for v in views:
++        if v.image_name in train_set:
++            continue
++        i = all_names.index(v.image_name)
++        left = next((j for j in range(i - 1, -1, -1) if all_names[j] in train_set), None)
++        right = next((j for j in range(i + 1, len(all_names)) if all_names[j] in train_set), None)
++        if left is None and right is None:
++            continue
++        if left is None:
++            e = exposures[all_names[right]]
++        elif right is None:
++            e = exposures[all_names[left]]
++        else:
++            w = (i - left) / (right - left)
++            ea, eb = exposures[all_names[left]], exposures[all_names[right]]
++            e = [[ea[r][c] * (1 - w) + eb[r][c] * w for c in range(4)] for r in range(3)]
++        v.exp_override = torch.tensor(e, dtype=torch.float32, device="cuda")
++        n_att += 1
++    print(f"[exp-lerp] interpolated eval exposure attached to {n_att} eval cameras")
++
++
+ def render_set(model_path, name, iteration, views, gaussians, pipeline, background, train_test_exp, separate_sh):
+     render_path = os.path.join(model_path, name, "ours_{}".format(iteration), "renders")
+     gts_path = os.path.join(model_path, name, "ours_{}".format(iteration), "gt")
+@@ -34,6 +72,9 @@ def render_set(model_path, name, iteration, views, gaussians, pipeline, backgrou
+     makedirs(render_path, exist_ok=True)
+     makedirs(gts_path, exist_ok=True)
+ 
++    if not train_test_exp:
++        _attach_interpolated_exposures(model_path, views)
++
+     for idx, view in enumerate(tqdm(views, desc="Rendering progress")):
+         rendering = render(view, gaussians, pipeline, background, use_trained_exp=train_test_exp, separate_sh=separate_sh)["render"]
+         gt = view.original_image[0:3, :, :]
+diff --git a/scene/dataset_readers.py b/scene/dataset_readers.py
+index 493d98d..fba6492 100644
+--- a/scene/dataset_readers.py
++++ b/scene/dataset_readers.py
+@@ -176,6 +176,11 @@ def readColmapSceneInfo(path, images, depths, eval, train_test_exp, llffhold=8):
+             print(f"An unexpected error occurred when trying to open depth_params.json file: {e}")
+             sys.exit(1)
+ 
++    # Ciel fork patch: honor sparse/0/test.txt whenever present (upstream
++    # leaves the test.txt branch dead because llffhold defaults to 8 and
++    # there is no CLI flag).
++    if os.path.isfile(os.path.join(path, "sparse", "0", "test.txt")):
++        llffhold = 0
+     if eval:
+         if "360" in path:
+             llffhold = 8
+diff --git a/submodules/diff-gaussian-rasterization b/submodules/diff-gaussian-rasterization
+--- a/submodules/diff-gaussian-rasterization
++++ b/submodules/diff-gaussian-rasterization
+@@ -1 +1 @@
+-Subproject commit 9c5c2028f6fbee2be239bc4c9421ff894fe4fbe0
++Subproject commit 9c5c2028f6fbee2be239bc4c9421ff894fe4fbe0-dirty

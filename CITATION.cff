@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this codebase or its results in your work, please cite it as below."
+title: "A Paired Study of Densification Thresholds in Sparse-View 3D Gaussian Splatting"
+abstract: "SPLAT-GS: empirical paired study of the densification-threshold splat budget (B150 vs B650) in sparse-view 3D Gaussian Splatting on eight LLFF scenes at 3, 6 and 9 views."
+type: software
+authors:
+  - family-names: "Kristanto"
+    given-names: "Alexander Davin"
+version: 1.0.0
+date-released: 2026-12-30
+license: MIT
+repository-code: "https://github.com/lw-xiong/splat-gs"
+keywords:
+  - 3dgs
+  - gaussian-splatting
+  - sparse-view
+  - novel-view-synthesis
+  - densification
+  - llff
+  - reproducibility
+  - empirical-study

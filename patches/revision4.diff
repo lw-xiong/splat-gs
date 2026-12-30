@@ -1,0 +1,68 @@
+--- "/media/hdd/Autism Coding/thesis-3dgs/release/code/train.py"	2026-12-16 19:37:38.123713693 +0800
++++ "/media/hdd/Autism Coding/thesis-3dgs/gs/train.py"	2026-12-20 21:54:54.827654862 +0800
+@@ -10,6 +10,7 @@
+ #
+ 
+ import os
++import json
+ import torch
+ from random import randint
+ from utils.loss_utils import l1_loss, ssim
+@@ -28,6 +29,8 @@
+ except ImportError:
+     TENSORBOARD_FOUND = False
+ 
++CLEAN_EXP = os.environ.get("CLEAN_EXP", "0") == "1"
++
+ try:
+     from fused_ssim import fused_ssim
+     FUSED_SSIM_AVAILABLE = True
+@@ -49,6 +52,9 @@
+     tb_writer = prepare_output_and_logger(dataset)
+     gaussians = GaussianModel(dataset.sh_degree, opt.optimizer_type)
+     scene = Scene(dataset, gaussians)
++    if CLEAN_EXP:
++        with open(os.path.join(scene.model_path, "exp_meta.json"), "w") as f:
++            json.dump({"train_names": [c.image_name for c in scene.getTrainCameras()]}, f)
+     gaussians.training_setup(opt)
+     if checkpoint:
+         (model_params, first_iter) = torch.load(checkpoint)
+@@ -78,7 +84,7 @@
+                 net_image_bytes = None
+                 custom_cam, do_training, pipe.convert_SHs_python, pipe.compute_cov3D_python, keep_alive, scaling_modifer = network_gui.receive()
+                 if custom_cam != None:
+-                    net_image = render(custom_cam, gaussians, pipe, background, scaling_modifier=scaling_modifer, use_trained_exp=dataset.train_test_exp, separate_sh=SPARSE_ADAM_AVAILABLE)["render"]
++                    net_image = render(custom_cam, gaussians, pipe, background, scaling_modifier=scaling_modifer, use_trained_exp=(dataset.train_test_exp or CLEAN_EXP), separate_sh=SPARSE_ADAM_AVAILABLE)["render"]
+                     net_image_bytes = memoryview((torch.clamp(net_image, min=0, max=1.0) * 255).byte().permute(1, 2, 0).contiguous().cpu().numpy())
+                 network_gui.send(net_image_bytes, dataset.source_path)
+                 if do_training and ((iteration < int(opt.iterations)) or not keep_alive):
+@@ -108,7 +114,7 @@
+ 
+         bg = torch.rand((3), device="cuda") if opt.random_background else background
+ 
+-        render_pkg = render(viewpoint_cam, gaussians, pipe, bg, use_trained_exp=dataset.train_test_exp, separate_sh=SPARSE_ADAM_AVAILABLE)
++        render_pkg = render(viewpoint_cam, gaussians, pipe, bg, use_trained_exp=(dataset.train_test_exp or CLEAN_EXP), separate_sh=SPARSE_ADAM_AVAILABLE)
+         image, viewspace_point_tensor, visibility_filter, radii = render_pkg["render"], render_pkg["viewspace_points"], render_pkg["visibility_filter"], render_pkg["radii"]
+ 
+         if viewpoint_cam.alpha_mask is not None:
+--- "/media/hdd/Autism Coding/thesis-3dgs/release/code/scene/gaussian_model.py"	2026-12-16 19:37:37.605731109 +0800
++++ "/media/hdd/Autism Coding/thesis-3dgs/gs/scene/gaussian_model.py"	2026-12-21 11:15:24.064048846 +0800
+@@ -719,6 +719,18 @@
+         tmp_radii = self.tmp_radii
+         self.tmp_radii = None
+ 
++        # strict primitive cap: keep the top-opacity primitives at exactly max_gaussians
++        if self.tmp_radii is None:
++            self.tmp_radii = torch.zeros(self.get_xyz.shape[0], device="cuda")
++        if os.environ.get("STRICT_CAP", "0") == "1" and self.max_gaussians > 0 and self.get_xyz.shape[0] > self.max_gaussians:
++            op = self.get_opacity.squeeze(-1)
++            keep = torch.topk(op, self.max_gaussians).indices
++            drop = torch.ones(self.get_xyz.shape[0], dtype=torch.bool, device="cuda")
++            drop[keep] = False
++            self.prune_points(drop)
++            self.tmp_radii = None
++            print(f"\n[strict-cap] trimmed {int(drop.sum())} primitives -> {self.get_xyz.shape[0]}", flush=True)
++
+         torch.cuda.empty_cache()
+ 
+     def _admission_budget(self, new_mask):

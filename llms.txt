@@ -1,0 +1,62 @@
+# SPLAT-GS
+
+> Splat budget vs sparse views — a paired empirical study of one densification threshold (150k vs 650k Gaussians) in sparse-view 3D Gaussian Splatting on the eight LLFF scenes at 3, 6 and 9 training views, three seeds per cell (144 cells).
+
+Paper: "A Paired Study of Densification Thresholds in Sparse-View 3D Gaussian Splatting", revision 5, 21 December 2026, Alexander Davin Kristanto.
+Repository: https://github.com/lw-xiong/splat-gs
+Site: https://lw-xiong.github.io/splat-gs/
+Paper PDF: https://github.com/lw-xiong/splat-gs/blob/main/paper/paper.pdf
+License: MIT for scripts, docs, results and paper; code/ is a fork of graphdeco-inria/gaussian-splatting under the Inria / MPII non-commercial research license.
+
+## What it is
+
+- An empirical paired study of an existing knob: densification stops once the Gaussian count reaches a budget B (150k or 650k), inside a fixed depth-coupled, co-regularised 3DGS pipeline.
+- Not a new method. No state-of-the-art claim.
+- 144 paired cells: 8 scenes x 3 view counts (3, 6, 9) x 3 seeds x 2 budgets.
+- One 4 GB GTX 1650 Ti, 10k iterations, resolution 8 (504x378 renders).
+
+## Headline results (mean held-out PSNR, scene means over 3 seeds)
+
+| views | B150 | B650 | delta (sd across scenes) | 95% CI | scenes improved |
+|---|---|---|---|---|---|
+| 3 | 17.66 | 18.14 | +0.48 (1.27) | +/-1.06 | 7/8 |
+| 6 | 20.03 | 21.38 | +1.35 (1.22) | +/-1.02 | 7/8 |
+| 9 | 20.39 | 22.89 | +2.50 (1.20) | +/-1.00 | 8/8 |
+
+- fortress is the reproducible exception: -2.42 +/- 0.24 dB at 3 views, -1.35 +/- 1.01 at 6 views, +0.65 +/- 0.05 at 9 views.
+- Strict cap (3 views, 48 cells): -0.16 dB for B150, -0.01 dB for B650; 1 of 24 B650 cells reaches 650k. The intervention is a densification gate, not a capacity cap.
+- Exposure-corrected 3DGS control: exposure correction alone lifts plain 3DGS by +1.14 / +2.01 / +1.54 dB at 3 / 6 / 9 views (17.36 / 22.51 / 24.10 vs 16.22 / 20.50 / 22.56). Against it the pipeline is +0.30 / +0.78 dB at 3 views, -1.50 / -0.12 at 6 and -2.71 / -0.12 at 9 (B150 / B650).
+- Ablations (3 views, 96 cells): paired effect +0.19 dB without the depth prior, +0.22 dB without co-regularisation, +0.48 dB full; one-factor-at-a-time, interaction not identified.
+
+## Limits
+
+- 8 scenes, one dataset, 3 seeds: exploratory.
+- Prepared COLMAP models include held-out cameras (standard all-image LLFF-style SfM), so absolute PSNR is not leakage-free; the paired comparison shares the model.
+- Leaves 6/9-view cells use the original cloud; only 3-view leaves uses the rebuilt model.
+- Strict cap and ablations cover 3 views only.
+- Plain-vanilla arms miss leaves at 6/9 views (OOM on 4 GB); FSGS, CoR-GS and DNGaussian were not run (VRAM).
+
+## Repository layout
+
+- paper/ — paper.pdf (16 pp, revision 5), paper.html (self-contained), BRIEF.md (revision notes)
+- results/ — results.json (single source of truth), cells.csv, results.md, five figures
+- code/ — fork of graphdeco-inria/gaussian-splatting: train_cor.py, MAX_GAUSSIANS + STRICT_CAP, CLEAN_EXP, render.py, metrics.py, CUDA rasterizer and simple-knn sources
+- experiment/ — run scripts, cell lists, six JSONL ledgers (144 budget, 72 vanilla, 66 exposure-corrected, 48 strict-cap, 96 ablation, 144 geometry probe), make_results.py, plot_paper.py, build_paper.py
+- configs/, colmap/, splits/, patches/ — per-cell cfg_args, rebuilt 3-view leaves COLMAP model, split index, provenance diffs
+- scripts/check_results.py — CI check; recomputes headline means, fortress and strict-cap deltas from results.json and checks cells.csv, ledgers, paper/ and README.md agree
+- docs/REPRODUCING.md — environment, commands, budget semantics, seeds and metrics
+
+## Check it
+
+    python3 scripts/check_results.py
+    # ok: 144 cells, 3/6/9-view means, fortress, strict cap, ledgers, paper, README all agree
+
+Needs only Python 3.12; no GPU, data or venv.
+
+## Not run here
+
+FSGS, CoR-GS and DNGaussian are referenced peers, not baselines run in this study (VRAM limit).
+
+## Credits
+
+3D Gaussian Splatting by Kerbl et al. (Inria / MPII). LLFF scenes by Mildenhall et al.

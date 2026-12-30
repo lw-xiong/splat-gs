@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lw-xiong.github.io/splat-gs/sitemap.xml
