@@ -12,6 +12,7 @@ https://github.com/user-attachments/assets/f3980cf7-9b6b-4eab-8a56-79537b24b9f6
 
 [![Version](https://img.shields.io/badge/version-v1.0.0-4c8dff?style=flat-square)](https://github.com/lw-xiong/splat-gs/releases)
 [![Paper](https://img.shields.io/badge/paper-revision%205%20%C2%B7%2021%20Dec%202026-4c8dff?style=flat-square)](paper/paper.pdf)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25794725.svg)](https://doi.org/10.5281/zenodo.25794725)
 [![License](https://img.shields.io/badge/license-MIT%20%2B%20Inria%20fork-2b2b2b?style=flat-square)](LICENSE)
 [![CI](https://github.com/lw-xiong/splat-gs/actions/workflows/ci.yml/badge.svg)](https://github.com/lw-xiong/splat-gs/actions/workflows/ci.yml)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-3776ab?style=flat-square)](docs/REPRODUCING.md)

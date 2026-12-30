@@ -10,6 +10,7 @@ version: 1.0.0
 date-released: 2026-12-30
 license: MIT
 repository-code: "https://github.com/lw-xiong/splat-gs"
+doi: "10.5281/zenodo.25794725"
 keywords:
   - 3dgs
   - gaussian-splatting
