@@ -1,0 +1,4 @@
+# Keep the language bar on the code: paper.html and vendored glm docs are documentation.
+*.html linguist-detectable=false
+paper/*.pdf linguist-detectable=false
+code/submodules/**/third_party/glm/doc/** linguist-vendored linguist-detectable=false

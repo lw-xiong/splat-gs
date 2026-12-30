@@ -1,0 +1,72 @@
+{"tag": "fern_3v_vanilla_s1", "scene": "fern", "views": 3, "seed": 1, "psnr": 18.51207733154297, "ssim": 0.5884110331535339, "lpips": 0.29669472575187683, "status": "ok"}
+{"tag": "flower_3v_vanilla_s1", "scene": "flower", "views": 3, "seed": 1, "psnr": 18.756467819213867, "ssim": 0.571498453617096, "lpips": 0.3004310727119446, "status": "ok"}
+{"tag": "fortress_3v_vanilla_s1", "scene": "fortress", "views": 3, "seed": 1, "psnr": 18.745641708374023, "ssim": 0.7670109272003174, "lpips": 0.17227499186992645, "status": "ok"}
+{"tag": "horns_3v_vanilla_s1", "scene": "horns", "views": 3, "seed": 1, "psnr": 16.111675262451172, "ssim": 0.5139598250389099, "lpips": 0.38310807943344116, "status": "ok"}
+{"tag": "leaves_3v_vanilla_s1", "scene": "leaves", "views": 3, "seed": 1, "psnr": 13.834698677062988, "ssim": 0.422755628824234, "lpips": 0.3429693579673767, "status": "ok"}
+{"tag": "orchids_3v_vanilla_s1", "scene": "orchids", "views": 3, "seed": 1, "psnr": 16.092914581298828, "ssim": 0.5414299964904785, "lpips": 0.23886007070541382, "status": "ok"}
+{"tag": "room_3v_vanilla_s1", "scene": "room", "views": 3, "seed": 1, "psnr": 13.71250057220459, "ssim": 0.48722919821739197, "lpips": 0.5060794353485107, "status": "ok"}
+{"tag": "trex_3v_vanilla_s1", "scene": "trex", "views": 3, "seed": 1, "psnr": 13.443704605102539, "ssim": 0.5054906010627747, "lpips": 0.3871038556098938, "status": "ok"}
+{"tag": "room_3v_vanilla_s2", "scene": "room", "views": 3, "seed": 2, "psnr": 13.711134910583496, "ssim": 0.4894230365753174, "lpips": 0.5032843351364136, "status": "ok", "seconds": 372}
+{"tag": "fern_3v_vanilla_s2", "scene": "fern", "views": 3, "seed": 2, "psnr": 18.640342712402344, "ssim": 0.5970238447189331, "lpips": 0.29668837785720825, "status": "ok", "seconds": 588}
+{"tag": "fortress_3v_vanilla_s2", "scene": "fortress", "views": 3, "seed": 2, "psnr": 20.72242546081543, "ssim": 0.7780718803405762, "lpips": 0.16007666289806366, "status": "ok", "seconds": 516}
+{"tag": "leaves_3v_vanilla_s2", "scene": "leaves", "views": 3, "seed": 2, "psnr": 13.825261116027832, "ssim": 0.42831167578697205, "lpips": 0.34162312746047974, "status": "ok", "seconds": 835}
+{"tag": "horns_3v_vanilla_s2", "scene": "horns", "views": 3, "seed": 2, "psnr": 15.183359146118164, "ssim": 0.4473686218261719, "lpips": 0.4248378276824951, "status": "ok", "seconds": 512}
+{"tag": "orchids_3v_vanilla_s2", "scene": "orchids", "views": 3, "seed": 2, "psnr": 16.066680908203125, "ssim": 0.5410994291305542, "lpips": 0.2406432032585144, "status": "ok", "seconds": 534}
+{"tag": "trex_3v_vanilla_s2", "scene": "trex", "views": 3, "seed": 2, "psnr": 13.11424446105957, "ssim": 0.4611174762248993, "lpips": 0.4223482310771942, "status": "ok", "seconds": 499}
+{"tag": "flower_3v_vanilla_s2", "scene": "flower", "views": 3, "seed": 2, "psnr": 18.78889274597168, "ssim": 0.5736995339393616, "lpips": 0.3005710244178772, "status": "ok", "seconds": 510}
+{"tag": "room_3v_vanilla_s3", "scene": "room", "views": 3, "seed": 3, "psnr": 14.410075187683105, "ssim": 0.5015168786048889, "lpips": 0.5006306767463684, "status": "ok", "seconds": 357}
+{"tag": "fern_3v_vanilla_s3", "scene": "fern", "views": 3, "seed": 3, "psnr": 18.099023818969727, "ssim": 0.5887671113014221, "lpips": 0.29750409722328186, "status": "ok", "seconds": 586}
+{"tag": "fortress_3v_vanilla_s3", "scene": "fortress", "views": 3, "seed": 3, "psnr": 20.56452178955078, "ssim": 0.7753651142120361, "lpips": 0.16161157190799713, "status": "ok", "seconds": 515}
+{"tag": "leaves_3v_vanilla_s3", "scene": "leaves", "views": 3, "seed": 3, "psnr": 13.809610366821289, "ssim": 0.42277032136917114, "lpips": 0.3432226777076721, "status": "ok", "seconds": 848}
+{"tag": "horns_3v_vanilla_s3", "scene": "horns", "views": 3, "seed": 3, "psnr": 15.470967292785645, "ssim": 0.46920835971832275, "lpips": 0.4145631194114685, "status": "ok", "seconds": 525}
+{"tag": "orchids_3v_vanilla_s3", "scene": "orchids", "views": 3, "seed": 3, "psnr": 15.991606712341309, "ssim": 0.5414495468139648, "lpips": 0.239622563123703, "status": "ok", "seconds": 561}
+{"tag": "trex_3v_vanilla_s3", "scene": "trex", "views": 3, "seed": 3, "psnr": 12.799906730651855, "ssim": 0.47565120458602905, "lpips": 0.41426268219947815, "status": "ok", "seconds": 538}
+{"tag": "flower_3v_vanilla_s3", "scene": "flower", "views": 3, "seed": 3, "psnr": 18.888721466064453, "ssim": 0.5768955945968628, "lpips": 0.295958936214447, "status": "ok", "seconds": 555}
+{"tag": "room_6v_vanilla_s1", "scene": "room", "views": 6, "seed": 1, "psnr": 22.36786460876465, "ssim": 0.7864444255828857, "lpips": 0.2446703165769577, "status": "ok", "seconds": 460}
+{"tag": "fern_6v_vanilla_s1", "scene": "fern", "views": 6, "seed": 1, "psnr": 23.12701988220215, "ssim": 0.778652012348175, "lpips": 0.16960763931274414, "status": "ok", "seconds": 737}
+{"tag": "fortress_6v_vanilla_s1", "scene": "fortress", "views": 6, "seed": 1, "psnr": 24.012466430664062, "ssim": 0.8278376460075378, "lpips": 0.13207046687602997, "status": "ok", "seconds": 629}
+{"tag": "leaves_6v_vanilla_s1", "status": "failed", "seconds": 521}
+{"tag": "horns_6v_vanilla_s1", "scene": "horns", "views": 6, "seed": 1, "psnr": 17.916425704956055, "ssim": 0.5958999395370483, "lpips": 0.334853857755661, "status": "ok", "seconds": 672}
+{"tag": "orchids_6v_vanilla_s1", "scene": "orchids", "views": 6, "seed": 1, "psnr": 16.806045532226562, "ssim": 0.5732886791229248, "lpips": 0.23876450955867767, "status": "ok", "seconds": 822}
+{"tag": "trex_6v_vanilla_s1", "scene": "trex", "views": 6, "seed": 1, "psnr": 16.21075439453125, "ssim": 0.5964205861091614, "lpips": 0.35864168405532837, "status": "ok", "seconds": 603}
+{"tag": "flower_6v_vanilla_s1", "scene": "flower", "views": 6, "seed": 1, "psnr": 24.075857162475586, "ssim": 0.7935569286346436, "lpips": 0.13796643912792206, "status": "ok", "seconds": 709}
+{"tag": "room_6v_vanilla_s2", "scene": "room", "views": 6, "seed": 2, "psnr": 19.605188369750977, "ssim": 0.7312581539154053, "lpips": 0.3055940866470337, "status": "ok", "seconds": 549}
+{"tag": "fern_6v_vanilla_s2", "scene": "fern", "views": 6, "seed": 2, "psnr": 22.91522216796875, "ssim": 0.7708711624145508, "lpips": 0.17602120339870453, "status": "ok", "seconds": 747}
+{"tag": "fortress_6v_vanilla_s2", "scene": "fortress", "views": 6, "seed": 2, "psnr": 23.863130569458008, "ssim": 0.8290053009986877, "lpips": 0.12812276184558868, "status": "ok", "seconds": 629}
+{"tag": "leaves_6v_vanilla_s2", "status": "failed", "seconds": 462}
+{"tag": "horns_6v_vanilla_s2", "scene": "horns", "views": 6, "seed": 2, "psnr": 17.042612075805664, "ssim": 0.5611093044281006, "lpips": 0.36507293581962585, "status": "ok", "seconds": 640}
+{"tag": "orchids_6v_vanilla_s2", "scene": "orchids", "views": 6, "seed": 2, "psnr": 16.850248336791992, "ssim": 0.5769733190536499, "lpips": 0.241193950176239, "status": "ok", "seconds": 800}
+{"tag": "trex_6v_vanilla_s2", "scene": "trex", "views": 6, "seed": 2, "psnr": 16.559099197387695, "ssim": 0.6092694997787476, "lpips": 0.3551810085773468, "status": "ok", "seconds": 598}
+{"tag": "flower_6v_vanilla_s2", "scene": "flower", "views": 6, "seed": 2, "psnr": 24.19936752319336, "ssim": 0.7971727848052979, "lpips": 0.13544964790344238, "status": "ok", "seconds": 657}
+{"tag": "room_6v_vanilla_s3", "scene": "room", "views": 6, "seed": 3, "psnr": 23.355224609375, "ssim": 0.832379162311554, "lpips": 0.1957382708787918, "status": "ok", "seconds": 451}
+{"tag": "fern_6v_vanilla_s3", "scene": "fern", "views": 6, "seed": 3, "psnr": 23.006250381469727, "ssim": 0.7785195708274841, "lpips": 0.17291204631328583, "status": "ok", "seconds": 716}
+{"tag": "fortress_6v_vanilla_s3", "scene": "fortress", "views": 6, "seed": 3, "psnr": 24.012130737304688, "ssim": 0.8265904784202576, "lpips": 0.13138538599014282, "status": "ok", "seconds": 637}
+{"tag": "leaves_6v_vanilla_s3", "status": "failed", "seconds": 479}
+{"tag": "horns_6v_vanilla_s3", "scene": "horns", "views": 6, "seed": 3, "psnr": 18.034317016601562, "ssim": 0.6188645362854004, "lpips": 0.31675809621810913, "status": "ok", "seconds": 669}
+{"tag": "orchids_6v_vanilla_s3", "scene": "orchids", "views": 6, "seed": 3, "psnr": 16.86050033569336, "ssim": 0.574429988861084, "lpips": 0.2413073629140854, "status": "ok", "seconds": 817}
+{"tag": "trex_6v_vanilla_s3", "scene": "trex", "views": 6, "seed": 3, "psnr": 15.307990074157715, "ssim": 0.5564170479774475, "lpips": 0.38992148637771606, "status": "ok", "seconds": 611}
+{"tag": "flower_6v_vanilla_s3", "scene": "flower", "views": 6, "seed": 3, "psnr": 24.298494338989258, "ssim": 0.7986060976982117, "lpips": 0.13561804592609406, "status": "ok", "seconds": 654}
+{"tag": "room_9v_vanilla_s1", "scene": "room", "views": 9, "seed": 1, "psnr": 22.330175399780273, "ssim": 0.7940865159034729, "lpips": 0.2604256272315979, "status": "ok", "seconds": 466}
+{"tag": "fern_9v_vanilla_s1", "scene": "fern", "views": 9, "seed": 1, "psnr": 24.49823570251465, "ssim": 0.8264673352241516, "lpips": 0.13790108263492584, "status": "ok", "seconds": 850}
+{"tag": "fortress_9v_vanilla_s1", "scene": "fortress", "views": 9, "seed": 1, "psnr": 26.765649795532227, "ssim": 0.8269987106323242, "lpips": 0.11653599888086319, "status": "ok", "seconds": 782}
+{"tag": "leaves_9v_vanilla_s1", "status": "failed", "seconds": 285}
+{"tag": "horns_9v_vanilla_s1", "scene": "horns", "views": 9, "seed": 1, "psnr": 19.933914184570312, "ssim": 0.7293971180915833, "lpips": 0.24001836776733398, "status": "ok", "seconds": 704}
+{"tag": "orchids_9v_vanilla_s1", "scene": "orchids", "views": 9, "seed": 1, "psnr": 17.381587982177734, "ssim": 0.611328125, "lpips": 0.2266419529914856, "status": "ok", "seconds": 1094}
+{"tag": "trex_9v_vanilla_s1", "scene": "trex", "views": 9, "seed": 1, "psnr": 20.09550666809082, "ssim": 0.7639219164848328, "lpips": 0.22843684256076813, "status": "ok", "seconds": 630}
+{"tag": "flower_9v_vanilla_s1", "scene": "flower", "views": 9, "seed": 1, "psnr": 25.562702178955078, "ssim": 0.8429614901542664, "lpips": 0.10217355191707611, "status": "ok", "seconds": 755}
+{"tag": "room_9v_vanilla_s2", "scene": "room", "views": 9, "seed": 2, "psnr": 21.894670486450195, "ssim": 0.7930508255958557, "lpips": 0.25915229320526123, "status": "ok", "seconds": 464}
+{"tag": "fern_9v_vanilla_s2", "scene": "fern", "views": 9, "seed": 2, "psnr": 24.61348533630371, "ssim": 0.8273954391479492, "lpips": 0.13746745884418488, "status": "ok", "seconds": 839}
+{"tag": "fortress_9v_vanilla_s2", "scene": "fortress", "views": 9, "seed": 2, "psnr": 26.9631404876709, "ssim": 0.829642117023468, "lpips": 0.11516126990318298, "status": "ok", "seconds": 778}
+{"tag": "leaves_9v_vanilla_s2", "status": "failed", "seconds": 394}
+{"tag": "horns_9v_vanilla_s2", "scene": "horns", "views": 9, "seed": 2, "psnr": 21.177791595458984, "ssim": 0.7534009218215942, "lpips": 0.22642828524112701, "status": "ok", "seconds": 692}
+{"tag": "orchids_9v_vanilla_s2", "scene": "orchids", "views": 9, "seed": 2, "psnr": 17.263202667236328, "ssim": 0.6078492999076843, "lpips": 0.23133522272109985, "status": "ok", "seconds": 1015}
+{"tag": "trex_9v_vanilla_s2", "scene": "trex", "views": 9, "seed": 2, "psnr": 21.912778854370117, "ssim": 0.7979860305786133, "lpips": 0.18895748257637024, "status": "ok", "seconds": 609}
+{"tag": "flower_9v_vanilla_s2", "scene": "flower", "views": 9, "seed": 2, "psnr": 25.64340591430664, "ssim": 0.8435028195381165, "lpips": 0.10428770631551743, "status": "ok", "seconds": 757}
+{"tag": "room_9v_vanilla_s3", "scene": "room", "views": 9, "seed": 3, "psnr": 21.011585235595703, "ssim": 0.7782618403434753, "lpips": 0.2816947400569916, "status": "ok", "seconds": 469}
+{"tag": "fern_9v_vanilla_s3", "scene": "fern", "views": 9, "seed": 3, "psnr": 24.412694931030273, "ssim": 0.8255218863487244, "lpips": 0.13707643747329712, "status": "ok", "seconds": 851}
+{"tag": "fortress_9v_vanilla_s3", "scene": "fortress", "views": 9, "seed": 3, "psnr": 26.91985511779785, "ssim": 0.8300625681877136, "lpips": 0.115521140396595, "status": "ok", "seconds": 789}
+{"tag": "leaves_9v_vanilla_s3", "status": "failed", "seconds": 366}
+{"tag": "horns_9v_vanilla_s3", "scene": "horns", "views": 9, "seed": 3, "psnr": 20.573558807373047, "ssim": 0.7164211869239807, "lpips": 0.25294047594070435, "status": "ok", "seconds": 725}
+{"tag": "orchids_9v_vanilla_s3", "scene": "orchids", "views": 9, "seed": 3, "psnr": 17.40338897705078, "ssim": 0.6148887276649475, "lpips": 0.22521401941776276, "status": "ok", "seconds": 1029}
+{"tag": "trex_9v_vanilla_s3", "scene": "trex", "views": 9, "seed": 3, "psnr": 21.795202255249023, "ssim": 0.7994599938392639, "lpips": 0.18620838224887848, "status": "ok", "seconds": 613}
+{"tag": "flower_9v_vanilla_s3", "scene": "flower", "views": 9, "seed": 3, "psnr": 25.610736846923828, "ssim": 0.8425609469413757, "lpips": 0.10531847178936005, "status": "ok", "seconds": 766}

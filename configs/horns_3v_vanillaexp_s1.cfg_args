@@ -1,0 +1,1 @@
+Namespace(sh_degree=3, source_path='/media/hdd/thes-data/data/llff/horns_3vppC', model_path='/media/hdd/Autism Coding/thesis-3dgs/runs/_ve_horns_3v_s1', images='images', depths='', resolution=8, white_background=False, train_test_exp=False, data_device='cuda', eval=True)

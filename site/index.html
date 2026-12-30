@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPLAT-GS: splat budget vs sparse views in 3D Gaussian Splatting</title>
+<meta name="description" content="SPLAT-GS is the codebase and reproducibility bundle for a paired empirical study of the densification-threshold splat budget (150k vs 650k Gaussians) in sparse-view 3D Gaussian Splatting on the eight LLFF scenes at 3, 6 and 9 views. Mean held-out PSNR rises +0.48, +1.35 and +2.50 dB, with fortress as the reproducible exception. No new method, no state-of-the-art claim.">
+<link rel="canonical" href="https://lw-xiong.github.io/splat-gs/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SPLAT-GS: splat budget vs sparse views in 3D Gaussian Splatting">
+<meta property="og:description" content="A paired empirical study of one densification threshold (150k vs 650k Gaussians) across 144 sparse-view 3DGS cells on the eight LLFF scenes: paper, code, ledgers and a CI result check.">
+<meta property="og:url" content="https://lw-xiong.github.io/splat-gs/">
+<meta property="og:image" content="https://lw-xiong.github.io/splat-gs/assets/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0c12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c12'/%3E%3Cellipse cx='24' cy='30' rx='15' ry='8' transform='rotate(-24 24 30)' fill='%234c8dff' fill-opacity='.85'/%3E%3Cellipse cx='40' cy='28' rx='12' ry='7' transform='rotate(28 40 28)' fill='%237fe0c3' fill-opacity='.8'/%3E%3Cellipse cx='32' cy='40' rx='10' ry='6' fill='%23f4f5f7' fill-opacity='.9'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ScholarlyArticle",
+      "name": "A Paired Study of Densification Thresholds in Sparse-View 3D Gaussian Splatting",
+      "headline": "A Paired Study of Densification Thresholds in Sparse-View 3D Gaussian Splatting",
+      "abstract": "Sparse-view 3D Gaussian Splatting depends on how many Gaussian primitives the optimiser may keep. We study one budget rule inside a fixed depth-coupled, co-regularised pipeline: densification stops at a threshold B (150k or 650k), measured on eight LLFF scenes at 3, 6 and 9 training views, three seeds per cell (144 cells). Raising B changes mean held-out PSNR by +0.48 dB at 3 views, +1.35 dB at 6 and +2.50 dB at 9; fortress loses 2.42 dB at 3 views and 1.35 dB at 6 and reverses at 9. A strict-cap control at 3 views changes PSNR by -0.16/-0.01 dB, and exposure correction alone lifts plain 3DGS by 1.14/2.01/1.54 dB. An empirical study, not a new method; no state-of-the-art claim.",
+      "version": "revision 5, 21 December 2026",
+      "author": { "@type": "Person", "name": "Alexander Davin Kristanto" },
+      "datePublished": "2026-12-21",
+      "url": "https://lw-xiong.github.io/splat-gs/",
+      "sameAs": "https://github.com/lw-xiong/splat-gs/blob/main/paper/paper.pdf",
+      "keywords": "3D Gaussian Splatting, sparse-view novel view synthesis, densification threshold, splat budget, LLFF, empirical study"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "SPLAT-GS",
+      "description": "Codebase and reproducibility bundle for a paired empirical study of the densification-threshold splat budget in sparse-view 3D Gaussian Splatting on LLFF: paper revision 5, code fork of gaussian-splatting, experiment ledgers, results.json and a CI check.",
+      "codeRepository": "https://github.com/lw-xiong/splat-gs",
+      "programmingLanguage": ["Python", "CUDA"],
+      "license": "https://opensource.org/licenses/MIT",
+      "version": "1.0.0",
+      "url": "https://lw-xiong.github.io/splat-gs/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is SPLAT-GS a new 3DGS method?", "acceptedAnswer": { "@type": "Answer", "text": "No. It is the codebase for an empirical paired study of an existing threshold knob (MAX_GAUSSIANS) in a fixed depth-coupled, co-regularised pipeline." } },
+        { "@type": "Question", "name": "Does B650 beat the state of the art?", "acceptedAnswer": { "@type": "Answer", "text": "No such claim. Against the exposure-corrected 3DGS control the pipeline leads only at 3 views, and the paper measures what raising the budget does rather than proposing a method." } },
+        { "@type": "Question", "name": "Why does fortress get worse at 3 and 6 views?", "acceptedAnswer": { "@type": "Answer", "text": "Fortress loses 2.42 dB at 3 views and 1.35 dB at 6 views and reverses at 9 views (+0.65 dB). The paper reports it as a reproducible exception; memorisation and geometry drift are hypotheses, not demonstrated mechanisms." } },
+        { "@type": "Question", "name": "Can I verify the numbers without a GPU?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. python3 scripts/check_results.py recomputes the 3/6/9-view means, the fortress deltas and the strict-cap deltas from results/results.json and checks cells.csv, the six ledgers, paper/ and README.md agree. It needs only Python 3.12." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root { color-scheme: dark; --bg: #0a0c12; --panel: #131720; --line: #232a38; --text: #f4f5f7; --muted: #96a0b4; --accent: #4c8dff; --accent-deep: #2563eb; --teal: #7fe0c3; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
+a { color: #8ab4ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+header { padding: 56px 0 40px; border-bottom: 1px solid var(--line); background: radial-gradient(600px 240px at 20% 0%, rgba(37,99,235,.28), transparent); }
+.brand { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.brand svg { width: 56px; height: 56px; flex: none; }
+.brand h1 { margin: 0; font-size: 32px; letter-spacing: -.02em; }
+.brand span { color: var(--accent); }
+h2 { font-size: 26px; letter-spacing: -.01em; margin: 0 0 12px; }
+h3 { font-size: 18px; margin: 0 0 8px; }
+p { margin: 0 0 14px; }
+.lead { font-size: 20px; color: var(--text); max-width: 740px; }
+.kicker { font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.actions .cta { margin-right: 0; }
+.secondary { color: #8ab4ff; font-weight: 600; }
+.muted { color: var(--muted); }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+.pill { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--muted); }
+section { padding: 44px 0; border-bottom: 1px solid var(--line); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.card .tag { color: var(--accent); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+.card .big { font-size: 30px; font-weight: 800; letter-spacing: -.01em; margin: 6px 0 2px; }
+.card .big teal, .teal { color: var(--teal); }
+.card .red { color: #ff8a94; }
+pre { background: #0e1219; border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; font-size: 14px; line-height: 1.55; position: relative; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+p code, li code, td code { background: #182030; padding: 2px 6px; border-radius: 5px; font-size: 0.92em; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+ol { padding-left: 22px; }
+li { margin-bottom: 6px; }
+figure { margin: 20px 0 8px; }
+figure img { width: 100%; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+video { width: 100%; border: 1px solid var(--line); border-radius: 10px; display: block; margin-top: 18px; }
+details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin-top: 10px; color: var(--muted); }
+footer { padding: 32px 0 56px; color: var(--muted); font-size: 14px; }
+.warn { border-left: 3px solid var(--accent); padding: 12px 16px; background: rgba(37,99,235,.12); border-radius: 0 8px 8px 0; color: #c9d8f5; }
+.note { border-left: 3px solid #ff8a94; padding: 12px 16px; background: rgba(230,57,70,.08); border-radius: 0 8px 8px 0; color: #f0c9cd; }
+.cta { display: inline-block; background: var(--accent-deep); color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; margin-right: 8px; transition: transform .18s cubic-bezier(.34,1.56,.64,1), background .18s ease; }
+.cta:hover { text-decoration: none; background: var(--accent); }
+.cta:active { transform: scale(.96); }
+.copy { position: absolute; top: 8px; right: 8px; font: inherit; font-size: 12px; line-height: 1; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line); background: #171d29; color: var(--muted); cursor: pointer; opacity: 0; transition: opacity .2s ease, transform .22s cubic-bezier(.34,1.56,.64,1), color .2s ease, border-color .2s ease; }
+pre:hover .copy, .copy:focus-visible, .copy.copied { opacity: 1; }
+.copy:hover { color: var(--text); border-color: #33405a; }
+.copy:active { transform: scale(.92); }
+.copy.copied { color: #8ab4ff; border-color: rgba(76,141,255,.6); transform: scale(1.08); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+header .brand, header .kicker, header .lead, header .pills, header .actions { animation: rise .7s cubic-bezier(.22,1,.36,1) both; }
+header .kicker { animation-delay: .04s; } header .lead { animation-delay: .08s; } header .pills { animation-delay: .14s; } header .actions { animation-delay: .2s; }
+html.js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1); transition-delay: var(--d, 0s); }
+html.js [data-reveal].in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  header .brand, header .kicker, header .lead, header .pills, header .actions { animation: none; }
+  html.js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .cta, .copy { transition: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#131720"/><ellipse cx="24" cy="30" rx="15" ry="8" transform="rotate(-24 24 30)" fill="#4c8dff" fill-opacity=".85"/><ellipse cx="40" cy="28" rx="12" ry="7" transform="rotate(28 40 28)" fill="#7fe0c3" fill-opacity=".8"/><ellipse cx="32" cy="40" rx="10" ry="6" fill="#f4f5f7" fill-opacity=".9"/></svg>
+      <h1>splat <span>-gs</span></h1>
+    </div>
+    <p class="kicker">One knob. 144 paired cells. No new method.</p>
+    <p class="lead">When does densification stop? We set the splat budget to <strong>150k</strong> or <strong>650k</strong> Gaussians in a fixed sparse-view 3DGS pipeline and measure the paired difference across eight LLFF scenes at 3, 6 and 9 views.</p>
+    <div class="pills">
+      <span class="pill">Paper revision 5</span>
+      <span class="pill">144 paired cells</span>
+      <span class="pill">3 seeds per cell</span>
+      <span class="pill">GTX 1650 Ti · 4 GB</span>
+      <span class="pill">No new method</span>
+    </div>
+    <div class="actions">
+      <a class="cta" href="https://github.com/lw-xiong/splat-gs">GitHub repository</a>
+      <a class="secondary" href="https://github.com/lw-xiong/splat-gs/blob/main/paper/paper.pdf">Read the paper (PDF)</a>
+    </div>
+    <video controls preload="metadata" poster="assets/hero-film-still.png" aria-label="Twenty-second film summarising the SPLAT-GS study">
+      <source src="assets/hero-film.mp4" type="video/mp4">
+    </video>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>What happens when you raise the budget</h2>
+    <p>Mean held-out PSNR, scene means over three seeds. B150 stops densification at 150k Gaussians, B650 at 650k; nothing else changes.</p>
+    <table>
+      <thead><tr><th>views</th><th class="num">B150</th><th class="num">B650</th><th class="num">Δ (sd across scenes)</th><th class="num">95% CI</th><th class="num">scenes improved</th></tr></thead>
+      <tbody>
+        <tr><td>3</td><td class="num">17.66</td><td class="num">18.14</td><td class="num">+0.48 (1.27)</td><td class="num">±1.06</td><td class="num">7/8</td></tr>
+        <tr><td>6</td><td class="num">20.03</td><td class="num">21.38</td><td class="num">+1.35 (1.22)</td><td class="num">±1.02</td><td class="num">7/8</td></tr>
+        <tr><td>9</td><td class="num">20.39</td><td class="num">22.89</td><td class="num">+2.50 (1.20)</td><td class="num">±1.00</td><td class="num">8/8</td></tr>
+      </tbody>
+    </table>
+    <figure>
+      <img src="assets/fig_paper_mean.png" alt="Line chart of 8-scene mean held-out PSNR against training views: B150 17.66, 20.03, 20.39; B650 18.14, 21.38, 22.89; the gap widens with views." loading="lazy">
+      <figcaption>8-scene mean held-out PSNR vs training views. The gap widens from +0.48 dB at 3 views to +2.50 dB at 9 views, where every scene improves.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>The exception that matters</h2>
+    <p class="note"><strong>fortress</strong> goes the other way: <strong>−2.42 ± 0.24 dB</strong> at 3 views, <strong>−1.35 ± 1.01 dB</strong> at 6 views, reversing only at 9 views with <strong>+0.65 ± 0.05 dB</strong>. At 3 views SSIM and LPIPS still improve slightly while PSNR falls — a perceptual dissociation the paper reports rather than explains.</p>
+    <p class="muted">Capacity-driven memorisation and geometry drift are presented as a hypothesis, not a demonstrated mechanism. The 3-view mean of +0.48 dB hides the exception; the paper says so in the abstract.</p>
+  </section>
+
+  <section>
+    <h2>Two controls that change the reading</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="tag">Strict cap · 3 views · 48 cells</div>
+        <div class="big">−0.16 dB <span class="muted" style="font-size:16px;font-weight:600">B150</span></div>
+        <div class="big">−0.01 dB <span class="muted" style="font-size:16px;font-weight:600">B650</span></div>
+        <p class="muted" style="margin-top:10px">Trimming every cell to the threshold after each densification round barely moves PSNR, and only 1 of 24 B650 cells reaches 650k.</p>
+        <p class="teal" style="font-weight:700;margin:0">A densification threshold gate, not a 650k-primitive capacity cap.</p>
+      </div>
+      <div class="card">
+        <div class="tag">Exposure-corrected 3DGS control</div>
+        <div class="big">+1.14 <span class="muted" style="font-size:16px;font-weight:600">3v</span> · +2.01 <span class="muted" style="font-size:16px;font-weight:600">6v</span> · +1.54 dB <span class="muted" style="font-size:16px;font-weight:600">9v</span></div>
+        <p class="muted" style="margin-top:10px">Exposure correction alone — a learned per-camera affine, no other component — lifts plain 3DGS (17.36 / 22.51 / 24.10 vs 16.22 / 20.50 / 22.56 dB).</p>
+        <p class="teal" style="font-weight:700;margin:0">Much of the apparent lead over plain 3DGS was exposure.</p>
+      </div>
+    </div>
+    <p style="margin-top:18px">Against that exposure-corrected control the pipeline is <strong>+0.30 / +0.78 dB</strong> at 3 views, <strong>−1.50 / −0.12 dB</strong> at 6 and <strong>−2.71 / −0.12 dB</strong> at 9 (B150 / B650). Component ablations at 3 views (96 cells) keep the paired effect at +0.19 dB without the depth prior and +0.22 dB without co-regularisation, versus +0.48 dB for the full pipeline; the remaining lead is consistent with the depth prior. One factor at a time, so the interaction is not identified.</p>
+  </section>
+
+  <section>
+    <h2>How it was measured</h2>
+    <ol>
+      <li><strong>Paired by seed.</strong> Every scene, view count and seed (1–3) is run at both budgets, so Δ = PSNR(B650) − PSNR(B150) is a within-cell comparison.</li>
+      <li><strong>Held-out views.</strong> Official LLFF scenes under the every-eighth-image split, resolution 8 (504×378 renders), 10k iterations, densify until 7k, depth prior and co-regularisation fixed.</li>
+      <li><strong>Controls.</strong> Plain 3DGS, exposure-corrected 3DGS, a strict primitive-count cap at 3 views, and one-factor-at-a-time ablations at 3 views.</li>
+      <li><strong>Provenance.</strong> Six JSONL ledgers feed <code>experiment/make_results.py</code>, which writes <code>results/results.json</code>; every number in the paper regenerates from it.</li>
+    </ol>
+    <pre><code>git clone git@github.com:lw-xiong/splat-gs.git
+cd splat-gs
+python3 scripts/check_results.py
+# -> ok: 144 cells, 3/6/9-view means, fortress, strict cap, ledgers, paper, README all agree</code></pre>
+    <div class="warn">The full rerun needs one 4 GB NVIDIA GPU, a Python 3.12 venv and the official LLFF scenes (not redistributed). Prepared COLMAP models include held-out cameras, so absolute PSNR is not leakage-free; the paired comparison shares the same model. See <a href="https://github.com/lw-xiong/splat-gs/blob/main/docs/REPRODUCING.md">docs/REPRODUCING.md</a>.</div>
+  </section>
+
+  <section>
+    <h2>What this is not</h2>
+    <ul>
+      <li>Not a method paper: no new optimiser, no state-of-the-art claim. Against the exposure-corrected control the pipeline leads only at 3 views.</li>
+      <li>Exploratory scope: 8 scenes from one dataset, 3 seeds, one 4 GB GPU.</li>
+      <li>Leaves 6/9-view cells use the original cloud; only 3-view leaves uses the rebuilt model. Strict cap and ablations cover 3 views only.</li>
+      <li>Plain-vanilla arms miss leaves at 6/9 views (OOM); FSGS, CoR-GS and DNGaussian were not run (VRAM).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What is in the repository</h2>
+    <table>
+      <thead><tr><th>path</th><th>what it holds</th></tr></thead>
+      <tbody>
+        <tr><td><code>paper/</code></td><td><code>paper.pdf</code> (15 pp, revision 5, anonymous submission), self-contained <code>paper.html</code>, <code>BRIEF.md</code></td></tr>
+        <tr><td><code>results/</code></td><td><code>results.json</code> (single source of truth), <code>cells.csv</code>, <code>results.md</code>, five figures</td></tr>
+        <tr><td><code>code/</code></td><td>Fork of graphdeco-inria/gaussian-splatting: <code>train_cor.py</code>, <code>MAX_GAUSSIANS</code> + <code>STRICT_CAP</code>, <code>CLEAN_EXP</code>, render/metrics, CUDA rasterizer and <code>simple-knn</code> sources</td></tr>
+        <tr><td><code>experiment/</code></td><td>Run scripts, cell lists, six ledgers (144 / 72 / 66 / 48 / 96 / 144), <code>make_results.py</code>, <code>plot_paper.py</code>, <code>build_paper.py</code></td></tr>
+        <tr><td><code>configs/</code> <code>colmap/</code> <code>splits/</code> <code>patches/</code></td><td>Per-cell <code>cfg_args</code>, rebuilt 3-view leaves COLMAP model, split index, provenance diffs</td></tr>
+        <tr><td><code>scripts/check_results.py</code></td><td>Recomputes the headline numbers from <code>results.json</code> and checks ledgers, paper and README agree; CI runs it</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <details open><summary>Is SPLAT-GS a new 3DGS method?</summary><p>No. It is the codebase for an empirical paired study of an existing threshold knob (<code>MAX_GAUSSIANS</code>) in a fixed pipeline.</p></details>
+    <details><summary>Does B650 beat the state of the art?</summary><p>No such claim. Against the exposure-corrected 3DGS control the pipeline leads only at 3 views; the paper measures what raising the budget does.</p></details>
+    <details><summary>Why does fortress get worse at 3 and 6 views?</summary><p>Fortress loses 2.42 dB at 3 views and 1.35 dB at 6 views and reverses at 9 views (+0.65 dB). The paper reports the exception explicitly; memorisation and geometry drift are hypotheses.</p></details>
+    <details><summary>Can I verify anything without a GPU?</summary><p>Yes. <code>python3 scripts/check_results.py</code> needs only Python 3.12 and the checked-in bundle.</p></details>
+    <details><summary>How do I rerun the study?</summary><p>One 4 GB NVIDIA GPU, a Python 3.12 venv and the official LLFF scenes. Commands, environment and budget semantics are in <a href="https://github.com/lw-xiong/splat-gs/blob/main/docs/REPRODUCING.md">docs/REPRODUCING.md</a>.</p></details>
+  </section>
+
+  <section>
+    <h2>Credits</h2>
+    <ul>
+      <li><a href="https://github.com/graphdeco-inria/gaussian-splatting">3D Gaussian Splatting</a> by Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler and George Drettakis (Inria / MPII).</li>
+      <li>LLFF scenes from <a href="https://github.com/Fyusion/LLFF">Local Light Field Fusion</a> by Ben Mildenhall et al.</li>
+      <li>Peer sparse-view methods referenced but not run here: FSGS, CoR-GS, DNGaussian.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>SPLAT-GS is an independent research study, not affiliated with Inria, MPII or the tools above. Code and docs MIT licensed; <code>code/</code> is a fork of gaussian-splatting under the Inria / MPII non-commercial research license. <a href="https://github.com/lw-xiong/splat-gs">Source on GitHub</a>.</p>
+  </div>
+</footer>
+<script>
+document.documentElement.classList.add('js');
+(function () {
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('main section pre').forEach(function (pre) {
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copy'; btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', 'Copy code');
+    var timer;
+    btn.addEventListener('click', function () {
+      var text = pre.querySelector('code').innerText;
+      var done = function () {
+        btn.textContent = 'Copied ✓'; btn.classList.add('copied');
+        clearTimeout(timer);
+        timer = setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1600);
+      };
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(done, function () {
+        var ta = document.createElement('textarea'); ta.value = text;
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done();
+      });
+    });
+    pre.appendChild(btn);
+  });
+  if (reduced || !('IntersectionObserver' in window)) return;
+  var els = [];
+  document.querySelectorAll('main section > *').forEach(function (el) {
+    if (el.tagName === 'H2' || el.classList.contains('grid') || el.tagName === 'P' || el.tagName === 'PRE' || el.tagName === 'OL' || el.tagName === 'UL' || el.tagName === 'TABLE' || el.classList.contains('warn') || el.classList.contains('note') || el.tagName === 'FIGURE') {
+      el.setAttribute('data-reveal', ''); els.push(el);
+    }
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (el) {
+    var sec = el.closest('section');
+    var sibs = els.filter(function (x) { return x.closest('section') === sec; });
+    el.style.setProperty('--d', Math.min(sibs.indexOf(el), 4) * 70 + 'ms');
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>

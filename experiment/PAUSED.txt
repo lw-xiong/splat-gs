@@ -1,0 +1,9 @@
+{
+ "paused_at": "Fri Dec 18 15:06:27 2026",
+ "ablation_ok": 71,
+ "ablation_total": 96,
+ "last_ok": "leaves_3v_abnocor_s2_capauto",
+ "gpu": "9 MiB, 0 %",
+ "leftover": "none",
+ "reason": "manual pause (user request)"
+}

@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Compile-check scripts
+        run: python -m py_compile scripts/check_results.py experiment/*.py code/train.py code/train_cor.py
+      - name: Validate JSON fixtures
+        run: |
+          for f in results/results.json experiment/cells_*.json; do
+            python -m json.tool "$f" > /dev/null
+          done
+      - name: Check results, ledgers, paper and README agree
+        run: python scripts/check_results.py
