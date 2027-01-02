@@ -15,6 +15,7 @@ Research codebase and reproducibility bundle for paper revision 5 of *A Paired S
 - `configs/`, `colmap/`, `splits/`, `patches/` — per-cell args, rebuilt 3-view leaves COLMAP model, split index, provenance diffs.
 - `scripts/check_results.py` — recomputes headline numbers from `results.json` and checks ledgers, `paper/` and `README.md` agree. CI runs it.
 - `scripts/hero_banner.py`, `scripts/hero_film.py` — render `docs/assets/banner.png` and `docs/assets/hero-film.mp4` (Pillow + NumPy, ffmpeg for the film). The README embeds the film through a `github.com/user-attachments/assets/` URL — re-upload after regenerating it.
+- `benchmarks/` — CodSpeed CPU benchmarks (COLMAP scene loading, SSIM/PSNR); `pytest benchmarks/ --codspeed` after `pip install -r benchmarks/requirements.txt`. `.github/workflows/codspeed.yml` runs them.
 - `site/` — landing page (`index.html`, `assets/`), deployed by `.github/workflows/pages.yml` on manual dispatch only (Pages is public even from a private repo; keep it off while the paper is an anonymous submission).
 - `llms.txt` — LLM-facing summary mirroring the README claims.
 

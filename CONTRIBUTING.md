@@ -33,6 +33,15 @@ python3 scripts/check_results.py
 
 CI runs the same two commands.
 
+## Benchmarks
+
+`benchmarks/` holds CPU benchmarks for the stages of a run that need no GPU: COLMAP scene loading on the shipped `colmap/leaves_rebuilt/` model, and the SSIM/PSNR evaluation at the study's 504×378 resolution. The CUDA rasterizer and the training loop are not covered. [CodSpeed](https://codspeed.io) runs them on every pull request and on `main` (`.github/workflows/codspeed.yml`) and reports changes on the pull request.
+
+```sh
+pip install -r benchmarks/requirements.txt   # CPU-only PyTorch
+pytest benchmarks/ --codspeed
+```
+
 ## Commits and pull requests
 
 1. Branch from `main`: `fix/<slug>`, `docs/<slug>` or `feat/<slug>`.

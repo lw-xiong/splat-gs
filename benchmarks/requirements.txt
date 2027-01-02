@@ -1,0 +1,8 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+numpy
+plyfile
+pillow
+opencv-python-headless
+pytest
+pytest-codspeed>=5.1.0
