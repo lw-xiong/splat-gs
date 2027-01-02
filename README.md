@@ -15,6 +15,7 @@ https://github.com/user-attachments/assets/f3980cf7-9b6b-4eab-8a56-79537b24b9f6
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25794725.svg)](https://doi.org/10.5281/zenodo.25794725)
 [![License](https://img.shields.io/badge/license-MIT%20%2B%20Inria%20fork-2b2b2b?style=flat-square)](LICENSE)
 [![CI](https://github.com/lw-xiong/splat-gs/actions/workflows/ci.yml/badge.svg)](https://github.com/lw-xiong/splat-gs/actions/workflows/ci.yml)
+[![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/lw-xiong/splat-gs?utm_source=badge)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-3776ab?style=flat-square)](docs/REPRODUCING.md)
 
 [Paper](paper/paper.pdf) · [Site](site/index.html) · [Reproducing](docs/REPRODUCING.md) · [Results](results/results.md) · [Changelog](CHANGELOG.md)
